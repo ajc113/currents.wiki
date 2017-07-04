@@ -49,12 +49,12 @@ Merge command will merge the PR into master branch.
 You can check out live example here: https://github.com/tannakartikey/currents/pull/12
 Rultor merged `tannakartikey:develop` into `tannakartikey:master`
 
-##Docker Image
+## Docker Image
 A custom [Docker image](https://hub.docker.com/r/tannakartikey/currents) has been created for Currents.
 The source code can be found in [Dockerfile](ajc113/currents/blog/master/Dockerfile).
 
 The image is hosted on Docker Hub and automated build is setup for the image.
-Everytime the repository <tannakartikey/currents> will get a push, a new build will be triggered for the Currents image.
+Everytime the repository [tannakartikey/currents](https://github.com/tannakartikey/currents) will get a push, a new build will be triggered for the Currents image.
 
 Currents image will also use the Gemfile of the [Currents repo](https://github.com/ajc113/currents) to install the gems while building the image.
 Because of this Rultor can execute commands faster. Rultor also executes `bundle` command again while performing the operation so that no package is left which might have been added from another branch.
