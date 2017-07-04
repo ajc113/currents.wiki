@@ -27,24 +27,35 @@ You can do so by going into settings/account options and then visiting SSH Keys 
 Rultor already knows how to access keys from the private repository and use it.
 
 ## How Rultor is configured for Currents
-
-Rultor does not support deployment to multiple environments by default. So I have implemented scripts in such a way that deploy will deploy to our staging environment.
-And release will deploy to our production.
+Rultor is configured to use the custom [Docker image](https://hub.docker.com/r/tannakartikey/currents) created for Currents. More info about the container can be found out in [Docker Image](#docker-image) section.
+Before performing any operation(merge, deploy, release) Rultor is configured to run the tests on the Docker container.
+Any non-zero outputs stops the script execution.
 
 ### Release
-We have to give tag along with release command e.g. @rultor release pls, tag is `1.0.0`
-You can check out this live on my fork: https://github.com/tannakartikey/currents/issues/11
-Please note that tag has to be written with backquote in Github ticket i.e. `1.0.0` and not 1.0.0
+Release command will deploy the code to the production environment along with generating a release on Github.
+Release command requires tag to be given to perform the operation i.e. @rultor release pls, tag is `1.0.0`
 
-Rultor will release a version on our Repo with proper release information if this command succeeds. 
+You can check out working example for this on my fork: https://github.com/tannakartikey/currents/issues/11
 You can check out the release `1.0.0` on my fork https://github.com/tannakartikey/currents/releases/tag/1.0.0
 
-Rultor will also deploy the release to the production environment.
+Please note that tag has to be written with backquote in Github ticket i.e. `1.0.0` and not 1.0.0
 
 ### Deployment
-Deploy command does not need any arguments. Rultor will deploy to staging environment by default.
+Rultor will deploy the current `master` branch on the staging with this command.
+Rultor does not accept any other arguments so deployment of any other branch has to be done manually.
 
 ### Merge
-Merge also does not require any argument. Merge command will merge the PR into master branch.
+Merge command will merge the PR into master branch.
 You can check out live example here: https://github.com/tannakartikey/currents/pull/12
 Rultor merged `tannakartikey:develop` into `tannakartikey:master`
+
+##Docker Image
+A custom [Docker image](https://hub.docker.com/r/tannakartikey/currents) has been created for Currents.
+The source code can be found in [Dockerfile](ajc113/currents/blog/master/Dockerfile).
+
+The image is hosted on Docker Hub and automated build is setup for the image.
+Everytime the repository <tannakartikey/currents> will get a push, a new build will be triggered for the Currents image.
+
+Currents image will also use the Gemfile of the [Currents repo](https://github.com/ajc113/currents) to install the gems while building the image.
+Because of this Rultor can execute commands faster. Rultor also executes `bundle` command again while performing the operation so that no package is left which might have been added from another branch.
+
