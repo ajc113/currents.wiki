@@ -1,3 +1,5 @@
+Most of the times, even for very high moving average values, colors don't show up on the map.
+It is because the moving average is high but due to lack of new data standard deviation is zero.
 I checked the calculation it is correct. I will explain why the colours did not show up.
 Both the location had only one report.
 Now, to calculate standart deviation we calculate pre-moving average and moving average.
