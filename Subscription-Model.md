@@ -1,5 +1,3 @@
-# Subscription Model
-
 The page describes the subscription model of the application.
 
 Whenever the user signs up, they are on a free trial of one month. All the functionalities are available for the user during the trial period.
